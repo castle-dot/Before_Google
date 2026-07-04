@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Before Google</title>
+
+    <style>
+        /* Soft Retro / Cozy Classic Web Palette */
+        :root {
+            --bg-color: #f4f1ea;       /* Warm beige paper */
+            --card-bg: #ffffff;        /* Crisp white */
+            --text-main: #2c2c2c;      /* Soft charcoal (easier on eyes than pure black) */
+            --border-color: #1a1a1a;   /* Solid dark border */
+            --accent-blue: #6b8caf;    /* Muted vintage blue */
+            --accent-hover: #526f8e;   /* Darker vintage blue */
+            --shadow-color: #d1cdc7;   /* Soft gray shadow */
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Verdana', 'Geneva', sans-serif; /* The ultimate classic web font */
+            background-color: var(--bg-color);
+            /* Very subtle dot grid instead of harsh neon lines */
+            background-image: radial-gradient(#d1cdc7 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        nav {
+            background: var(--card-bg);
+            border-bottom: 2px solid var(--border-color);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav b {
+            font-family: 'Georgia', serif; /* A touch of classic elegance */
+            font-size: 1.5rem;
+            color: var(--border-color);
+            font-style: italic;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent-blue);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            /* Hard but low-contrast shadow for that retro window feel */
+            box-shadow: 6px 6px 0px var(--shadow-color);
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 4px; /* Slight rounding to soften the look */
+        }
+
+        button {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            box-shadow: 3px 3px 0px var(--shadow-color);
+            padding: 10px 20px;
+            color: var(--border-color);
+            font-family: 'Verdana', sans-serif;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background: var(--accent-blue);
+            color: #fff;
+            border-color: var(--accent-blue);
+        }
+
+        button:active {
+            transform: translate(3px, 3px);
+            box-shadow: 0px 0px 0px var(--shadow-color);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: #fff;
+            border: 2px solid var(--border-color);
+            color: var(--text-main);
+            font-family: 'Verdana', sans-serif;
+            font-size: 1rem;
+            box-sizing: border-box;
+            border-radius: 4px;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.05);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(107, 140, 175, 0.2);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Georgia', serif;
+            color: var(--border-color);
+            margin-top: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div><b>Before Google</b></div>
+
+    <div>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<script>
+    // Auto resize textarea
+    document.addEventListener("input", function(e) {
+        if (e.target.tagName.toLowerCase() === "textarea") {
+            e.target.style.height = "auto";
+            e.target.style.height = (e.target.scrollHeight) + "px";
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card" style="border-color: var(--neon-green); box-shadow: 8px 8px 0px var(--neon-green);">
+
+    <h2 style="color: var(--neon-green); text-shadow: 2px 2px var(--neon-blue); text-transform: uppercase;">
+        >> Level Complete
+    </h2>
+
+    <h3 style="color: var(--neon-pink); margin-bottom: 5px;">Question:</h3>
+    <p style="margin-top: 0;">{{ question.question_text }}</p>
+
+    <div style="background: rgba(0,0,0,0.5); padding: 15px; border-left: 4px solid var(--neon-blue); margin: 20px 0;">
+        <h3 style="color: var(--neon-blue); margin: 0 0 5px 0;">Your Answer:</h3>
+        <p style="margin: 0;">{{ submission.user_answer }}</p>
+    </div>
+
+    <div style="background: rgba(0,0,0,0.5); padding: 15px; border-left: 4px solid var(--neon-green); margin: 20px 0;">
+        <h3 style="color: var(--neon-green); margin: 0 0 5px 0;">Correct Answer:</h3>
+        <p style="margin: 0;">{{ question.correct_answer }}</p>
+    </div>
+
+    <h3 style="color: var(--neon-purple);">Explanation:</h3>
+    <p>{{ question.explanation }}</p>
+
+    <h3 style="color: var(--text-main);">Confidence Level: <span style="color: var(--neon-pink);">{{ submission.confidence }}%</span></h3>
+
+    <br>
+
+    <a href="{% url 'category_question' question.category.id %}">
+        <button style="width: 100%; background: var(--neon-green); color: #000; box-shadow: 4px 4px 0px var(--neon-blue);">
+            Next Question
+        </button>
+    </a>
+
+</div>
+
+{% endblock %}

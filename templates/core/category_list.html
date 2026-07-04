@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="text-align: center; margin-bottom: 30px;">
+    <h1 style="color: var(--neon-pink); text-shadow: 3px 3px 0px var(--neon-blue); text-transform: uppercase;">
+        SELECT STAGE
+    </h1>
+    <p style="color: var(--neon-green);">Please select a category to begin...</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+    
+    {% for category in categories %}
+    <div class="card" style="text-align: center; transition: transform 0.2s;">
+        <h2 style="color: var(--text-main);">{{ category.name }}</h2>
+        <p style="color: var(--neon-purple); font-size: 0.9rem;">
+            Questions Available
+        </p>
+        <a href="{% url 'category_question' category.id %}">
+            <button style="width: 100%; margin-top: 10px;">START</button>
+        </a>
+    </div>
+    {% empty %}
+    <div class="card" style="grid-column: 1 / -1; text-align: center; border-color: red;">
+        <h2 style="color: red;">SYSTEM ERROR</h2>
+        <p>No categories found in the database.</p>
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

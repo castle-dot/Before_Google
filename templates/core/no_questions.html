@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card" style="text-align: center; border-color: var(--neon-purple); box-shadow: 8px 8px 0px var(--neon-pink); padding: 50px 20px;">
+    
+    <h1 style="color: var(--neon-green); text-shadow: 2px 2px var(--neon-blue); font-size: 2.5rem;">
+        🏆 AREA CLEARED! 🏆
+    </h1>
+
+    <p style="font-size: 1.2rem; color: var(--text-main); margin-bottom: 40px;">
+        Warning: No active missions remaining in this sector.
+    </p>
+
+    <a href="{% url 'home' %}">
+        <button style="font-size: 1.2rem; padding: 15px 30px;">
+            < Choose Another Category
+        </button>
+    </a>
+
+</div>
+
+{% endblock %}

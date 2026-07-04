@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card" style="border-color: var(--neon-pink); box-shadow: 8px 8px 0px var(--neon-pink);">
+    
+    <div style="border-bottom: 2px dashed var(--neon-blue); padding-bottom: 10px; margin-bottom: 20px;">
+        <h2 style="color: var(--neon-blue); margin: 0; text-transform: uppercase;">
+            [ CATEGORY: {{ category.name }} ]
+        </h2>
+    </div>
+
+    <h3 style="color: var(--text-main); font-size: 1.3rem;">
+        > {{ question.question_text }} <span class="blink">_</span>
+    </h3>
+
+    <form method="post" style="margin-top: 30px;">
+        {% csrf_token %}
+        <input type="hidden" name="question_id" value="{{ question.id }}">
+
+        <textarea name="answer" placeholder="> Awaiting input..." rows="4" required></textarea>
+
+        <br><br>
+
+        <label style="color: var(--neon-purple); font-weight: bold;">
+            SYSTEM CONFIDENCE LEVEL: <span id="confidence-display" style="color: var(--neon-pink); text-shadow: 1px 1px var(--neon-blue);">50%</span>
+        </label>
+        
+        <input type="range" name="confidence" min="0" max="100" value="50" 
+               style="accent-color: var(--neon-pink); cursor: pointer; width: 100%; margin-top: 10px;" 
+               oninput="document.getElementById('confidence-display').innerText = this.value + '%'">
+
+        <br><br><br>
+
+        <button type="submit" style="width: 100%;">
+            EXECUTE SUBMISSION
+        </button>
+    </form>
+</div>
+
+<style>
+    .blink { animation: blinker 1s linear infinite; color: var(--neon-pink); }
+    @keyframes blinker { 50% { opacity: 0; } }
+</style>
+
+{% endblock %}
